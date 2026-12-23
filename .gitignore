@@ -1,0 +1,28 @@
+# 本机配置和凭证。只保留无密钥的模板。
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 本机生成物及测试数据
+node_modules/
+dist/
+.tmp/
+.vite/
+coverage/
+*.pcm
+*.wav
+*.mp3
+*.aiff
+*.log
+*.zip
+SpeakFlow-timings*.json
+
+.DS_Store
+.idea/
+.vscode/
+.venv/

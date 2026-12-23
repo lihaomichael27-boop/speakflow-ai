@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; frame-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>P3 · 离线浏览器验收</title>
+<link rel="stylesheet" href="review.css">
+<style>
+#lab {position:fixed;inset:145px auto auto 310px;width:min(510px,calc(100vw - 320px));z-index:1000;background:#0a1628;border:1px solid #43688c;border-radius:12px;font-size:13px;padding:14px;max-height:calc(100vh - 170px);overflow:auto}
+#lab p {font-size:12px;color:#afbacf}
+#lab button {margin:10px 0;padding:5px 10px;border:0;border-radius:5px;background:#70e3d3;color:#0a1628}
+#lab pre {font:12px/1.5 monospace;white-space:pre-wrap}
+#lab [data-state=pass] {color:#68f9bf} #lab [data-state=fail] {color:#ff8282}
+</style>
+<script defer src="review.js"></script>
+</head>
+<body>
+<aside id="lab">
+<strong>P0-B / P0-C / P1 / P2 · 隔离测试</strong>
+<p>真实 React 入口与录音器。合成 WAV、模拟 WebSocket、SDK 和指标。无真实模型、音频播放或麦克风。</p>
+<button type="button" id="run">运行测试</button> <span id="result" role="status">就绪</span>
+<pre id="report"></pre>
+</aside>
+<div id="root"></div>
+</body>
+</html>

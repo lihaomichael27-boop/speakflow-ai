@@ -1,0 +1,204 @@
+/* Practice goals are shared by the setup sheet and the writing exercise. */
+.goal-steps { list-style:none; counter-reset:step; display:grid; gap:9px; padding:0; margin:14px 0 }
+.goal-steps li { display:flex; align-items:baseline; gap:12px; line-height:1.6; color:#d1dce0 }
+.goal-steps li::before {
+  counter-increment:step; content:counter(step,decimal-leading-zero);
+  font:600 12px/1.4 ui-monospace,monospace; color:var(--mint); letter-spacing:.5px;
+}
+
+/* The finished page shares its header with the rest of the app. */
+.coach-shell.finished { background:radial-gradient(ellipse at 10% 0%,#283e43,#132229 32%,transparent 64%),#0e1319 }
+.review-layout {
+  flex:1; min-width:0; min-height:0; width:100%; container:review / inline-size; overflow:auto;
+  scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom));
+}
+.learning-review { overflow-wrap:anywhere; --hairline:#ffffff15; --muted-text:#a9b7c0 }
+.review-layout .learning-review {
+  width:min(100% - clamp(44px,5vw,96px),1170px); height:100%; min-height:0; margin:auto;
+  display:grid; align-items:center; padding-bottom:4dvh;
+  grid-template-columns:minmax(0,38fr) minmax(0,62fr); grid-template-rows:minmax(0,1fr); gap:6vw;
+}
+.review-layout .review-summary,.review-layout .review-paper {
+  min-width:0; min-height:0; max-height:100%; overflow:auto; overscroll-behavior:contain;
+}
+.review-layout .review-summary { padding:3dvh 8px 3dvh 12px }
+.review-layout .review-paper {
+  padding:clamp(30px,4vw,62px); border-radius:28px; box-shadow:inset 0 0 0 1px #ffffff0c;
+  background:linear-gradient(135deg,#24333b,#19232a 60%); scroll-padding:16px;
+}
+.review-title,.review-kicker,.review-actions,.review-facts,.review-facts span,.quote-label,
+.next-goal h3,.review-keep h3,.suggestions h3,.explanation,.record-row,.writing-panel h2 {
+  display:flex; align-items:center; gap:8px;
+}
+.review-layout:not(.written) .review-title { flex-direction:column; align-items:flex-start; gap:25px }
+.review-tutor .portrait { display:block; width:98px; height:98px }
+.review-kicker { font-size:14px; font-weight:550; color:var(--mint); margin-bottom:8px }
+.review-layout .review-title h2 { font-size:clamp(33px,3vw,48px); line-height:1.35; letter-spacing:-.02em }
+.review-facts { flex-wrap:wrap; font-size:14px; color:#c2ccd2; margin-top:19px; gap:12px 19px }
+.review-facts strong { width:100%; font-size:16px; font-weight:500 }
+.review-facts span { gap:6px }
+.review-facts b { color:var(--mint); font-size:17px }
+.review-duration { font-variant-numeric:tabular-nums }
+.review-summary .showlog {
+  margin:12px 0 0 -8px; padding:0 10px; min-height:40px; color:var(--mint); font-size:14px; gap:7px;
+}
+.next-goal { margin:clamp(24px,5dvh,60px) 0 22px }
+.next-goal h3,.review-keep h3,.suggestions h3 { font-size:15px; font-weight:550; color:#b0c0ca; line-height:1.35 }
+.next-goal h3 svg,.review-keep h3 svg,.writing-panel h2 svg { color:var(--mint) }
+.next-goal p { max-width:29em; line-height:1.75; margin:12px 0 0; color:#d1dce0; font-size:15px }
+.review-actions { gap:10px; flex-wrap:wrap; padding:15px 0 1px }
+.review-layout .review-actions button { padding:0 clamp(14px,1.55vw,22px); min-height:51px; font-size:15px; border-radius:27px; gap:7px }
+.review-actions .ghost-btn { color:#f2f6f7; background:#ffffff0e; box-shadow:inset 0 0 0 1px #ffffff18; border:none }
+.review-actions .ghost-btn:hover { background:#ffffff1b }
+
+/* Preserve the original English and source. Only changed words are highlighted. */
+.learning-review small,.review-footnote { color:var(--muted-text); font-size:13px; line-height:1.65 }
+.review-keep small,.suggestions h3 small { margin-left:auto; font-weight:400 }
+.suggestions h3 { margin-bottom:20px }
+.suggestion + .suggestion,.review-keep {
+  border-top:1px solid var(--hairline); padding-top:clamp(20px,3.6dvh,42px); margin-top:clamp(27px,4dvh,50px);
+}
+.quote-label { color:var(--muted-text); line-height:1.5; letter-spacing:.01em; font-size:14px; font-weight:500 }
+.quote-label.accent { margin:clamp(22px,4dvh,48px) 0 0; color:var(--mint) }
+.suggestion .original,.suggestion .recommended,.review-keep p {
+  white-space:pre-wrap; margin:11px 0 0; text-wrap:pretty; color:#f2f6f7; letter-spacing:-.013em;
+  font-size:clamp(25px,2.1vw,36px); font-weight:500; line-height:1.4;
+}
+.suggestion .original { color:#c1cbd0; font-weight:400 }
+.original mark,.recommended mark { color:#ffbf9d; background:transparent; font-weight:600 }
+.recommended mark { color:var(--mint); border-bottom:2px solid #76edcf80 }
+.review-keep p { font-weight:400; font-size:clamp(18px,1.38vw,23px); line-height:1.52 }
+.explanation { margin-top:20px; align-items:flex-start; color:#b2c0ca; gap:9px; font-size:14px; line-height:1.7 }
+.explanation svg { flex:none; margin-top:3px; color:#ebc58a }
+.review-empty { display:grid; text-align:center; justify-items:center; align-content:center; gap:10px; min-height:min(33dvh,230px) }
+.review-empty svg { color:var(--mint); margin-bottom:4px }
+.review-empty h3 { font-size:18px }
+.review-empty p,.review-neutral { color:#c3d3d9; font-size:15px; line-height:1.8; max-width:420px }
+.review-footnote { margin:30px 0 0 }
+
+/* The recording controls are only mounted after the original session ends. */
+.record-row { margin-top:20px; gap:10px 12px; flex-wrap:wrap }
+.record-row>span { color:#ffc9b2; font-variant-numeric:tabular-nums; margin-right:auto }
+.record-row small { font-size:12.5px }
+.record-row button,.retry-writing button { min-height:41px; font-size:14px; padding:0 14px }
+.rehearse-btn {
+  color:var(--mint); background:#68e7ca14; box-shadow:inset 0 0 0 1px #69e6c737; border-radius:11px; font-weight:550;
+}
+.rehearse-btn:not(:disabled):hover { background:#68e7ca24 }
+.rehearse-btn:disabled { opacity:.6 }
+.rehearse-result { margin-top:14px; font-size:14px; scroll-margin-block:16px }
+.rehearse-result p { color:#f2f6f7; margin:5px 0; font-size:18px; line-height:1.4 }
+.rehearse-result strong { font-size:14px; color:#efcd9b; font-weight:550 }
+.rehearse-result[data-result=uncertain] strong { color:#c4d2df }
+.rehearse-result[data-result=error] { color:#ffd0ae }
+.rehearse-result[data-result=adopted] strong { color:var(--mint) }
+
+/* A paused, still-connected review has no secondary microphone controls. */
+dialog.review-dialog { width:min(585px,94vw); max-height:90dvh; padding:0; color:#f2f6f7; background:#172128; border-radius:22px }
+dialog.review-dialog[open] { display:flex; flex-direction:column; overflow:hidden }
+.review-dialog .learning-review { min-height:0; overflow:auto; overscroll-behavior:contain; padding:17px 26px 0 }
+.review-dialog .review-title { justify-content:space-between; margin:0 0 18px }
+.review-dialog .review-title h2 { font-size:18px; line-height:1.4 }
+.review-dialog .review-title button { min-width:40px; min-height:40px; border-radius:50%; background:#ffffff0c }
+.review-dialog .review-facts { margin:10px 0 22px; gap:6px 12px }
+.review-dialog .review-facts strong { width:auto; font-size:14px }
+.review-dialog .review-facts b { font-size:14px; font-weight:500; color:inherit }
+.review-dialog .original,.review-dialog .recommended { font-size:clamp(21px,1.8vw,27px) }
+.review-dialog .suggestions>small { display:block; margin-top:10px }
+.review-dialog .next-goal { margin:28px 0 0 }
+.review-dialog .review-footnote { margin-top:16px; font-size:12px }
+.review-dialog .review-actions { flex:none; justify-content:flex-end; padding:18px 26px 24px }
+.review-dialog .review-actions button { min-height:47px; font-size:14px; padding:0 15px; border-radius:11px }
+
+/* The local exercise keeps its editor beside the report, in place of the call overview. */
+.written .review-title { justify-content:space-between; flex-wrap:wrap; margin-bottom:25px }
+.written .review-title h2 { font-size:26px }
+.writing-panel h2 { font-size:25px; line-height:1.35 }
+.writing-panel>p { margin:9px 0 16px; font-size:15px; color:#c3d3d9 }
+.writing-panel form { margin-top:clamp(16px,3.1dvh,28px); display:grid; gap:8px }
+.writing-panel label,.retry-writing label { display:block; font-size:14px; font-weight:550 }
+.writing-panel textarea,.retry-writing input {
+  border-radius:11px; border:1px solid #ffffff2e; background:#0e171e; color:#f2f6f7;
+  font:inherit; padding:12px 14px; width:100%; min-width:0; line-height:1.6; font-size:16px;
+}
+.writing-panel textarea { resize:vertical; min-height:100px; max-height:36dvh }
+.writing-panel textarea:focus,.retry-writing input:focus { border-color:var(--mint); outline:1px solid var(--mint) }
+.writing-panel textarea::placeholder,.retry-writing input::placeholder { color:#91a0aa; font-size:14px }
+.writing-panel .primary-btn { margin-top:8px; min-height:46px }
+.clear-writing { margin-top:8px; width:100%; color:#bacbd3; font-size:14px; min-height:40px }
+.clear-writing:hover { color:var(--mint) }
+.retry-writing { margin-top:23px }
+.retry-writing>div:first-of-type { display:flex; gap:8px; margin-top:8px }
+.retry-writing input { padding:9px 11px }
+.retry-writing .ghost-btn { flex-shrink:0 }
+.local-analytics { margin-top:24px; border-top:1px solid #364558; padding:18px 0 4px }
+.journey-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(121px,1fr)); gap:9px; margin-top:12px }
+.journey-metrics>div { display:grid; gap:5px; padding:12px; border:1px solid #374358; border-radius:10px; background:#1a2535; font-size:12px }
+.journey-metrics>div:first-child { background:var(--teal,#112e31); color:var(--mint); border-color:#2d5656 }
+.journey-metrics strong { font-size:18px }
+.local-analytics details { padding-top:12px }
+.local-analytics summary { cursor:pointer; font-size:13px; color:var(--mint) }
+.journey-events { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); margin-top:12px }
+.journey-events span { display:flex; justify-content:space-between; gap:8px; padding:8px; font-size:12px; background:#1c2737; border-radius:8px }
+
+@media (max-width:1199px),(max-height:790px) {
+  .review-layout .review-paper { padding:29px 33px }
+  .review-tutor .portrait { width:76px; height:76px }
+  .review-layout:not(.written) .review-title { gap:18px }
+  .suggestion .original,.suggestion .recommended { font-size:24px }
+  .review-footnote { margin-top:18px }
+  .writing-panel textarea { height:126px }
+}
+@media (max-width:979px),(max-height:704px) {
+  .review-layout .learning-review { gap:24px }
+  .review-layout .review-summary { padding:10px 5px }
+  .review-layout .review-paper { padding:25px 23px }
+  .review-layout .review-actions button { padding:0 13px; min-height:46px; font-size:14px }
+  .quote-label.accent { margin-top:20px }
+  .next-goal { margin:22px 0 10px }
+  .writing-panel form { margin-top:14px }
+  .writing-panel textarea { height:100px }
+  .goal-steps { font-size:14px; gap:6px }
+}
+/* Opening the history pane can narrow this area even on a desktop. */
+@container review (max-width:760px) {
+  .review-layout .learning-review {
+    display:flex; flex-direction:column; align-items:stretch; width:100%; height:auto;
+    min-height:100%; gap:0; padding:0 17px;
+  }
+  .review-layout .review-summary { display:contents }
+  .review-layout .learning-review>* { width:100% }
+  .review-layout:not(.written) .review-title { flex-direction:row; align-items:center; gap:15px; padding-top:12px }
+  .review-layout .review-title h2 { font-size:25px }
+  .review-tutor .portrait { width:59px; height:59px }
+  .review-kicker { font-size:13px; margin-bottom:3px }
+  .review-facts { margin-top:14px; gap:7px 15px }
+  .review-facts strong { font-size:14px }
+  .review-summary .showlog { align-self:flex-start; padding:0 4px; margin:4px 0 0; min-height:44px }
+  .next-goal { margin:16px 0 }
+  .next-goal p { font-size:14px; margin-top:6px }
+  .review-layout .review-paper { padding:20px 18px; max-height:none; overflow:visible; border-radius:22px; scroll-margin-top:12px }
+  .suggestion .original,.suggestion .recommended { font-size:21px }
+  .quote-label { font-size:13px }
+  .quote-label.accent { margin-top:18px }
+  .explanation { font-size:13px; margin-top:12px }
+  .record-row { gap:8px }
+  .record-row button,.retry-writing button { min-height:44px }
+  .record-row>span { flex-basis:100% }
+  .review-layout .review-actions {
+    order:1; position:sticky; bottom:0; z-index:1; margin:22px -17px 0;
+    justify-content:space-between; background:#101a22; box-shadow:0 -13px 22px #0b141ac9;
+    padding:11px 17px calc(12px + env(safe-area-inset-bottom));
+  }
+  .review-layout .review-actions button { min-height:44px; padding:0 14px }
+  .writing-panel { margin-top:14px }
+  .writing-panel textarea { height:115px }
+  .written .review-paper { margin-top:18px }
+}
+@media (max-width:760px) {
+  dialog.review-dialog { width:95vw; max-height:93dvh }
+  .review-dialog .learning-review { padding:12px 18px 0 }
+  .review-dialog .review-title { margin-bottom:12px }
+  .review-dialog .suggestion .original,.review-dialog .suggestion .recommended { font-size:21px }
+  .review-dialog .review-actions { padding:13px 18px calc(14px + env(safe-area-inset-bottom)) }
+}
